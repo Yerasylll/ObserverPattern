@@ -1,24 +1,44 @@
-package com.company;
+package com.company.concreteSubject;
 
-import java.time.LocalDateTime;
+import com.company.observer.Observer;
+import com.company.subject.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order implements Subject{
+public class Order implements Subject {
     private int orderId;
     private String customerName;
     private List<String> items;
     private OrderStatus status;
-    private LocalDateTime orderTime;
-    private List<Observer> observers;
+    private final List<Observer> observers = new ArrayList<>();
+
+    public Order() {
+    }
 
     public Order(int orderId, String customerName, List<String> items) {
         this.orderId = orderId;
         this.customerName = customerName;
         this.items = new ArrayList<>(items);
         this.status = OrderStatus.PLACED;
-        this.orderTime = LocalDateTime.now();
-        this.observers = new ArrayList<>();
+
+    }
+
+    public void setOrderId(int orderId) {
+        this.orderId = orderId;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public void setItems(List<String> items) {
+        this.items = new ArrayList<>(items);
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+        System.out.println("\n  Order #" + orderId + " status changed to: " + status + " ");
+        notifyObservers();
     }
 
     @Override
@@ -42,13 +62,6 @@ public class Order implements Subject{
         }
     }
 
-    public void setStatus(OrderStatus status) {
-        this.status = status;
-        System.out.println("\n--- Order #" + orderId + " status changed to: " + status + " ---");
-        notifyObservers();
-    }
-
-    // getters
     public int getOrderId() { return orderId; }
 
     public String getCustomerName() { return customerName; }
@@ -57,7 +70,6 @@ public class Order implements Subject{
 
     public OrderStatus getStatus() { return status; }
 
-    public LocalDateTime getOrderTime() { return orderTime; }
 
     @Override
     public String toString() {

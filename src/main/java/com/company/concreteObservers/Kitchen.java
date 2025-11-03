@@ -1,6 +1,9 @@
-package com.company;
+package com.company.concreteObservers;
 
-public class Kitchen implements Observer{
+import com.company.concreteSubject.Order;
+import com.company.observer.Observer;
+
+public class Kitchen implements Observer {
     private String chefName;
 
     public Kitchen(String chefName) {

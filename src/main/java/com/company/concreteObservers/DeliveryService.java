@@ -1,8 +1,13 @@
-package com.company;
+package com.company.concreteObservers;
+
+import com.company.concreteSubject.Order;
+import com.company.observer.Observer;
 
 public class DeliveryService implements Observer {
     private String driverName;
     private boolean isAvailable;
+
+    public DeliveryService() {}
 
     public DeliveryService(String driverName) {
         this.driverName = driverName;
@@ -40,6 +45,10 @@ public class DeliveryService implements Observer {
                 System.out.println("Monitoring order status: " + order.getStatus());
         }
         System.out.println();
+    }
+
+    public void setDriverName(String driverName) {
+        this.driverName = driverName;
     }
 
     public void setAvailable(boolean available) {

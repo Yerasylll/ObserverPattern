@@ -1,4 +1,7 @@
-package com.company;
+package com.company.concreteObservers;
+
+import com.company.concreteSubject.Order;
+import com.company.observer.Observer;
 
 public class RestaurantManager implements Observer {
     private String managerName;

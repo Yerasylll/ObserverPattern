@@ -1,4 +1,7 @@
-package com.company;
+package com.company.concreteObservers;
+
+import com.company.concreteSubject.Order;
+import com.company.observer.Observer;
 
 public class Customer implements Observer {
     private String name;
@@ -9,13 +12,24 @@ public class Customer implements Observer {
         this.phoneNumber = phoneNumber;
     }
 
+    public Customer() {
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
     @Override
     public void update(Order order) {
         System.out.println("[CUSTOMER NOTIFICATION]");
         System.out.println("Hi " + name + "! Your order #" + order.getOrderId() +
                 " is now: " + order.getStatus());
 
-        // Send different messages based on status
+        // different messages based on status
         switch (order.getStatus()) {
             case CONFIRMED:
                 System.out.println("Your order has been confirmed and will be prepared shortly.");
